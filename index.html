@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ερωτηματολόγιο φορέων · Κόμβος Λάρισας</title>
+<meta name="claude:search" content="Online ερωτηματολόγιο προς τους φορείς για τον διατροπικό εμπορευματικό κόμβο της Λάρισας. Ο επισκέπτης απαντά σε ερωτήσεις για τον φορέα του, το φορτίο του και τους όρους χρήσης του σιδηροδρόμου, σε σελίδες που προχωρούν κατά μήκος μιας γραμμής με σταθμούς. Λευκό φόντο, κόκκινη γραμμή, μπλε επιλογές.">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5b5f66,#a3a8b0);--line:#e6261f;--blue:#0a5cff;--amb:#ffb400;--rule:light-dark(#e3e5e8,#2a2f37);--soft:light-dark(#f4f6f9,#171b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Commissioner,"Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.08;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:6px solid var(--line);padding:28px 0 22px}
+.top small{display:block;color:var(--mute);font-size:14px;margin-bottom:10px}
+.top h1{font-size:clamp(30px,5vw,46px)}
+.top p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+.prev{background:var(--amb);color:#111;font-size:14px;padding:8px 0}
+</style>
+<div class="prev" id="prev" hidden><div class="wrap">Προεπισκόπηση: οι απαντήσεις δεν αποθηκεύονται.</div></div>
+<header class="top"><div class="wrap">
+<small>Πανεπιστήμιο Θεσσαλίας · Πράξη ΟΠΣ 6018765</small>
+<h1>Διατροπικός Εμπορευματικός Κόμβος Λάρισας</h1>
+<p>Ερωτηματολόγιο προς τους φορείς, σε συνέχεια της διαβούλευσης της 11ης Δεκεμβρίου 2026</p>
+</div></header>
+
+<style>
+.metro{display:flex;align-items:flex-start;margin:26px 0 8px;position:relative}
+.metro::before{content:"";position:absolute;left:14px;right:14px;top:11px;height:6px;background:var(--line);border-radius:3px}
+.st{flex:1;position:relative;text-align:center;font-size:13.5px;color:var(--mute)}
+.st:first-child{text-align:left}.st:last-child{text-align:right}
+.st i{display:block;width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--line);margin:0 auto 6px}
+.st:first-child i{margin-left:0}.st:last-child i{margin-right:0}
+.st.on{color:var(--ink);font-weight:600}.st.on i{background:var(--line)}
+.st.done i{background:var(--ink);border-color:var(--ink)}
+.st.skip i{border-color:var(--rule)}.st.skip{opacity:.6}
+</style>
+<div class="wrap"><nav class="metro" id="metro" aria-label="Πρόοδος"></nav></div>
+
+<style>
+main{padding:10px 0 40px}
+.sec h2{font-size:clamp(24px,3.6vw,32px);margin:18px 0 6px}
+.lead{color:var(--mute);margin:0 0 8px;max-width:64ch}
+.q{border:0;margin:0;padding:24px 0;box-shadow:0 -1px 0 var(--rule)}
+.q legend{float:left;width:100%;font-weight:600;font-size:17.5px;padding:0;display:flex;gap:12px;align-items:baseline}
+.q legend b{flex:none;font-size:13px;font-weight:800;color:#fff;background:var(--blue);border-radius:14px;padding:2px 9px}
+.hint{clear:both;color:var(--mute);font-size:14.5px;margin:0;padding:6px 0 12px 0}
+.opt{display:flex;gap:12px;align-items:center;min-height:44px;padding:8px 12px;border-radius:10px;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0}
+.opt:has(input:checked){background:light-dark(#e8f0ff,#13254a)}
+.oth{margin:4px 0 6px 44px;width:calc(100% - 44px)}
+input[type=text],input[type=email],textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1.5px solid var(--rule);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.err{color:var(--line);font-size:14.5px;font-weight:600;margin-top:8px}
+.mx{display:grid;gap:4px}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--rule)}
+.dots{display:flex;gap:6px}
+.dots label{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--rule);cursor:pointer;font-weight:600}
+.dots input{position:absolute;opacity:0;pointer-events:none}
+.dots label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.dots label:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.scale{display:flex;justify-content:flex-end;gap:6px;font-size:12.5px;color:var(--mute)}
+.seg .dots{flex-wrap:wrap;justify-content:flex-end}
+.seg .dots label{width:auto;height:auto;min-height:40px;border-radius:20px;padding:6px 14px;font-weight:500;font-size:14.5px}
+@media(max-width:600px){.mr{grid-template-columns:1fr}.dots{justify-content:space-between}.seg .dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.seg .dots label{text-align:center;font-size:13.5px;padding:6px 8px;border-radius:14px;line-height:1.25}}
+.nav{display:flex;gap:12px;justify-content:space-between;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:24px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600}
+.btn.go{background:var(--line);border-color:var(--line);color:#fff}
+.btn[disabled]{opacity:.55;cursor:wait}
+.note{font-size:14.5px;color:var(--mute);background:var(--soft);border-radius:12px;padding:14px 16px;margin:18px 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0}
+.facts div{font-size:14.5px;color:var(--mute)}.facts strong{display:block;font-size:26px;color:var(--ink);font-weight:800}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+</style>
+<main><div class="wrap" id="app" aria-live="polite"></div></main>
+
+<style>
+footer{border-top:1px solid var(--rule);padding:22px 0 34px;color:var(--mute);font-size:13.5px}
+</style>
+<footer><div class="wrap">
+Έργο «Αναμόρφωση εφοδιαστικής αλυσίδας της περιφέρειας Θεσσαλίας με την δημιουργία δια-τροπικού κόμβου μεταφοράς στις εγκαταστάσεις του πρώην εργοστασίου "Ζάχαρης" στην πόλη της Λάρισας», Κωδ. ΟΠΣ 6018765. Επιστημονικά Υπεύθυνος: Καθηγητής Αθανάσιος Ζηλιασκόπουλος, Τμήμα Μηχανολόγων Μηχανικών, Πανεπιστήμιο Θεσσαλίας. Πρόγραμμα «Θεσσαλία» 2021-2027, με συγχρηματοδότηση από το Ευρωπαϊκό Ταμείο Περιφερειακής Ανάπτυξης (ΕΤΠΑ) και εθνικούς πόρους.
+</div></footer>
+
+<script type="application/json" id="schema">
+{
+"version": "v1 · 14/12/2026",
+"sections": [
+{"id": "A", "title": "Ο φορέας σας", "station": "Ο φορέας", "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες και περιλαμβάνει 4 ερωτήσεις.",
+ "questions": [
+  {"id": "A1", "type": "single", "required": true, "text": "Ποια κατηγορία περιγράφει καλύτερα τον φορέα ή την επιχείρησή σας;", "hint": "(μία απάντηση)",
+   "options": ["Παραγωγός / φορτωτής", "Βιομηχανία / μεταποίηση", "Αγροδιατροφική επιχείρηση / συνεταιρισμός", "Logistics / 3PL / 4PL", "Freight forwarding / τελωνειακές υπηρεσίες", "Οδικές μεταφορές", "Σιδηροδρομικές μεταφορές", "Λιμένας / θαλάσσιες υποδομές", "Επιμελητήριο / σύνδεσμος επιχειρήσεων", "Πανεπιστήμιο / έρευνα", "Δημόσιος φορέας / αυτοδιοίκηση", "Άλλη κατηγορία"], "other": "Άλλη κατηγορία"},
+  {"id": "A2", "type": "single", "required": true, "text": "Σε ποια Περιφερειακή Ενότητα βρίσκεται η κύρια εγκατάσταση του φορέα σας;", "hint": "(μία απάντηση)",
+   "options": ["Π.Ε. Λάρισας", "Π.Ε. Μαγνησίας", "Π.Ε. Τρικάλων", "Π.Ε. Καρδίτσας", "Π.Ε. Σποράδων", "Εκτός Θεσσαλίας"]},
+  {"id": "A3", "type": "single", "required": true, "text": "Βρίσκεται η εγκατάσταση σε οργανωμένο υποδοχέα;", "hint": "(μία απάντηση)",
+   "options": ["ΒΙΠΕ Λάρισας", "Α΄ ΒΙΠΕ Βόλου", "Β΄ ΒΙΠΕ Βόλου", "ΒΙΠΕ Βελεστίνου", "Άλλη ΒΙΠΕ, ΒΙΟΠΑ ή επιχειρηματικό πάρκο", "Όχι, εκτός οργανωμένου υποδοχέα"], "other": "Άλλη ΒΙΠΕ, ΒΙΟΠΑ ή επιχειρηματικό πάρκο", "otherHint": "Ποιος υποδοχέας;"},
+  {"id": "A4", "type": "single", "required": true, "text": "Αποστέλλει, παραλαμβάνει ή μεταφέρει ο φορέας σας εμπορευματικό φορτίο, για δικό του λογαριασμό ή για λογαριασμό πελατών;", "hint": "(μία απάντηση· με «Ναι» ακολουθούν 13 ερωτήσεις για το φορτίο σας)",
+   "options": ["Ναι", "Όχι"]}
+ ]},
+{"id": "B", "title": "Το φορτίο σας", "station": "Το φορτίο", "when": {"q": "A4", "eq": "Ναι"}, "lead": "Οι απαντήσεις αφορούν το σύνολο των αποστολών και των παραλαβών του φορέα σας, ή το φορτίο που μεταφέρετε για λογαριασμό πελατών.",
+ "questions": [
+  {"id": "B1", "type": "multi", "max": 3, "required": true, "text": "Ποιες κατηγορίες φορτίου αποστέλλετε, παραλαμβάνετε ή μεταφέρετε;", "hint": "(έως 3 απαντήσεις)",
+   "options": ["Βαμβάκι, δημητριακά και λοιπά χύδην αγροτικά προϊόντα", "Λοιπά αγροτικά προϊόντα", "Τρόφιμα και ποτά", "Προϊόντα που απαιτούν ψύξη", "Βιομηχανικά προϊόντα και πρώτες ύλες", "Δομικά υλικά, ορυκτά και μέταλλα", "Ξυλεία και προϊόντα ξύλου", "Γενικό φορτίο σε εμπορευματοκιβώτια", "Άλλη κατηγορία φορτίου"], "other": "Άλλη κατηγορία φορτίου"},
+  {"id": "B2", "type": "single", "required": true, "text": "Πόσους τόνους φορτίου αποστέλλει, παραλαμβάνει ή μεταφέρει ο φορέας σας ετησίως;", "hint": "(μία απάντηση· σύνολο αποστολών και παραλαβών, σε τόνους ανά έτος)",
+   "options": ["Έως 1.000 τόνοι", "Πάνω από 1.000 και έως 5.000 τόνοι", "Πάνω από 5.000 και έως 20.000 τόνοι", "Πάνω από 20.000 και έως 100.000 τόνοι", "Πάνω από 100.000 τόνοι", "Δεν γνωρίζω"]},
+  {"id": "B3", "type": "single", "required": true, "text": "Πόσα εμπορευματοκιβώτια αποστέλλει, παραλαμβάνει ή μεταφέρει ο φορέας σας ετησίως;", "hint": "(μία απάντηση· κάθε εμπορευματοκιβώτιο μετρά μία φορά, ανεξαρτήτως μεγέθους)",
+   "options": ["Κανένα", "1 έως 50", "51 έως 250", "251 έως 1.000", "Πάνω από 1.000", "Δεν γνωρίζω"]},
+  {"id": "B3s", "type": "single", "required": true, "when": {"q": "B3", "notin": ["Κανένα", "Δεν γνωρίζω"]}, "text": "Ποιο μέγεθος εμπορευματοκιβωτίου χρησιμοποιείτε κυρίως;", "hint": "(μία απάντηση)",
+   "options": ["Κυρίως 20 ποδών", "Κυρίως 40 ποδών", "Και τα δύο μεγέθη"]},
+  {"id": "B4", "type": "multi", "max": 3, "required": true, "text": "Ποιοι είναι οι κύριοι προορισμοί ή οι κύριες προελεύσεις του φορτίου σας;", "hint": "(έως 3 απαντήσεις)",
+   "options": ["Λιμένας Πειραιά", "Λιμένας Θεσσαλονίκης", "Λιμένας Βόλου", "Αττική, εκτός λιμένα", "Κεντρική Μακεδονία, εκτός λιμένα", "Θεσσαλία", "Βαλκάνια", "Κεντρική και Βόρεια Ευρώπη", "Άλλος προορισμός ή προέλευση"], "other": "Άλλος προορισμός ή προέλευση"},
+  {"id": "B5", "type": "single", "required": true, "text": "Ποιο ποσοστό του φορτίου σας, σε τόνους, μεταφέρεται σήμερα σιδηροδρομικώς;", "hint": "(μία απάντηση)",
+   "options": ["Καθόλου (0%)", "Έως 10%", "Πάνω από 10% και έως 30%", "Πάνω από 30% και έως 50%", "Πάνω από 50%", "Δεν γνωρίζω"]},
+  {"id": "B6", "type": "single", "required": true, "text": "Ποιος αποφασίζει τον τρόπο μεταφοράς του φορτίου σας;", "hint": "(μία απάντηση)",
+   "options": ["Ο φορέας μας", "Ο πελάτης ή ο προμηθευτής", "Ο μεταφορέας ή ο διαμεταφορέας (forwarder)", "Η ναυτιλιακή εταιρεία", "Διαφέρει ανά αποστολή"]},
+  {"id": "B7", "type": "matrix", "required": true, "text": "Πόσο σημαντικός είναι κάθε παράγοντας όταν επιλέγετε τρόπο μεταφοράς;", "hint": "(μία απάντηση ανά γραμμή· 1 = καθόλου σημαντικός, 5 = πολύ σημαντικός)",
+   "rows": ["Κόστος πόρτα-πόρτα", "Αξιοπιστία (τήρηση του χρόνου παράδοσης)", "Συχνότητα δρομολογίων", "Χρόνος μεταφοράς", "Ευελιξία σε αλλαγές της τελευταίας στιγμής", "Ασφάλεια του φορτίου (ζημιές, απώλειες)", "Ψηφιακή παρακολούθηση του φορτίου", "Χαμηλότερες εκπομπές"], "scale": 5},
+  {"id": "B8", "type": "single", "required": true, "text": "Με την ίδια αξιοπιστία, πόσο χαμηλότερο πρέπει να είναι το κόστος πόρτα-πόρτα της σιδηροδρομικής λύσης μέσω του κόμβου της Λάρισας, σε σχέση με το οδικό, ώστε να μεταφέρετε μέρος του φορτίου σας σιδηροδρομικώς;", "hint": "(μία απάντηση· το κόστος πόρτα-πόρτα περιλαμβάνει και την οδική μεταφορά έως και από τους σταθμούς)",
+   "options": ["Αρκεί το ίδιο κόστος", "Τουλάχιστον 10% χαμηλότερο", "Τουλάχιστον 20% χαμηλότερο", "Τουλάχιστον 30% χαμηλότερο", "Πάνω από 30% χαμηλότερο", "Δεν θα τη χρησιμοποιούσαμε σε καμία περίπτωση", "Δεν γνωρίζω"]},
+  {"id": "B9", "type": "single", "required": true, "text": "Ποια είναι η ελάχιστη συχνότητα δρομολογίων που θα χρειαζόταν ο φορέας σας;", "hint": "(μία απάντηση)",
+   "options": ["1 δρομολόγιο την εβδομάδα", "2 έως 3 δρομολόγια την εβδομάδα", "Καθημερινό δρομολόγιο", "Δεν γνωρίζω"]},
+  {"id": "B10", "type": "single", "required": true, "text": "Ποιος είναι ο μέγιστος αποδεκτός χρόνος οδικής μεταφοράς από την εγκατάστασή σας έως τον κόμβο;", "hint": "(μία απάντηση)",
+   "options": ["Έως 15 λεπτά", "Πάνω από 15 και έως 30 λεπτά", "Πάνω από 30 και έως 60 λεπτά", "Πάνω από 60 λεπτά", "Δεν γνωρίζω"]},
+  {"id": "B11", "type": "matrix", "required": true, "text": "Ποιες υπηρεσίες εντός του κέντρου θα χρησιμοποιούσε ο φορέας σας;", "hint": "(μία απάντηση ανά γραμμή)",
+   "rows": ["Μεταφόρτωση εμπορευματοκιβωτίων μεταξύ φορτηγού και τρένου", "Προσωρινή αποθήκευση εμπορευματοκιβωτίων", "Αποθήκη κενών εμπορευματοκιβωτίων", "Αποθήκευση εμπορευμάτων και cross-docking", "Σημεία ρεύματος για ψυχόμενα εμπορευματοκιβώτια", "Ομαδοποίηση φορτίων μικρών επιχειρήσεων (LCL)", "Εκτελωνισμός στον κόμβο", "Ζύγιση (γεφυροπλάστιγγα)", "Συλλογή και διανομή με φορτηγό", "Ψηφιακή πλατφόρμα κρατήσεων και παρακολούθησης"],
+   "cols": ["Από την πρώτη φάση", "Αργότερα", "Δεν μας αφορά"]},
+  {"id": "B12", "type": "single", "required": true, "text": "Ποιο ποσοστό του φορτίου σας, σε τόνους, θα μπορούσε να μεταφέρεται μέσω του κόμβου, εφόσον ικανοποιηθούν οι όροι που δηλώσατε;", "hint": "(μία απάντηση)",
+   "options": ["Καθόλου (0%)", "Έως 10%", "Πάνω από 10% και έως 25%", "Πάνω από 25% και έως 50%", "Πάνω από 50%", "Δεν γνωρίζω"]},
+  {"id": "B13", "type": "single", "required": true, "text": "Θα εξετάζατε να δεσμεύσετε όγκο φορτίου, με επιστολή πρόθεσης ή σύμβαση, για ένα πιλοτικό εβδομαδιαίο δρομολόγιο;", "hint": "(μία απάντηση)",
+   "options": ["Ναι", "Ίσως, με περισσότερα στοιχεία για κόστος και χρόνους", "Όχι"]}
+ ]},
+{"id": "C", "title": "Ο κόμβος και τα επόμενα βήματα", "station": "Επόμενα βήματα", "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες και περιλαμβάνει 4 ερωτήσεις.",
+ "questions": [
+  {"id": "C1", "type": "multi", "max": 3, "required": true, "text": "Ποια θεωρείτε τα κυριότερα εμπόδια για τη χρήση του σιδηροδρόμου στις εμπορευματικές μεταφορές της Θεσσαλίας;", "hint": "(έως 3 απαντήσεις)",
+   "options": ["Υψηλό κόστος", "Χαμηλή αξιοπιστία και καθυστερήσεις", "Λίγα ή καθόλου δρομολόγια", "Κόστος της οδικής μεταφοράς έως και από τον σταθμό", "Ανεπαρκής όγκος φορτίου για πλήρη συρμό", "Έλλειψη σιδηροδρομικής σύνδεσης λιμένων και ΒΙΠΕ", "Διακοπές της γραμμής από ακραία καιρικά φαινόμενα", "Γραφειοκρατία και διαδικασίες", "Έλλειψη πληροφόρησης για τις διαθέσιμες υπηρεσίες", "Άλλο εμπόδιο"], "other": "Άλλο εμπόδιο"},
+  {"id": "C2", "type": "multi", "required": true, "exclusive": "Καμία στο παρόν στάδιο", "text": "Με ποιον τρόπο θα μπορούσε να συμβάλει ο φορέας σας στη συνέχεια του έργου;", "hint": "(όσες απαντήσεις ισχύουν)",
+   "options": ["Παροχή ανώνυμων στοιχείων φορτίου", "Συμμετοχή σε πιλοτικό δρομολόγιο", "Συμμετοχή σε σχήμα συνεργασίας φορέων", "Συμμετοχή σε συνάντηση εργασίας", "Καμία στο παρόν στάδιο"]},
+  {"id": "C3", "type": "text", "required": false, "text": "Σχόλια ή προτάσεις", "hint": "(προαιρετικό)"},
+  {"id": "C4", "type": "email", "required": false, "text": "Email επικοινωνίας", "hint": "(προαιρετικό· αποθηκεύεται χωριστά από τις απαντήσεις σας και δεν συνδέεται με αυτές)",
+   "consent": "Συμφωνώ να επικοινωνήσει μαζί μου η ερευνητική ομάδα για τη συνέχεια του έργου."}
+ ]}
+]
+}
+</script>
+
+<script>
+{
+const S = JSON.parse(document.getElementById('schema').textContent);
+const CONFIG = Object.assign({email: '', endpoint: '', deadline: ''}, window.SURVEY_CONFIG || {});
+const live = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(String(CONFIG.endpoint || ''));
+const rid = Array.from({length: 16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
+if (!live) document.getElementById('prev').hidden = false;
+const A = {};                 // answers
+const t0 = Date.now();
+let page = 'intro', sent = false;
+const app = document.getElementById('app'), metro = document.getElementById('metro');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const secById = id => S.sections.find(s => s.id === id);
+const qAll = () => S.sections.flatMap(s => s.questions);
+const cond = w => !w || (w.eq !== undefined ? A[w.q] === w.eq : (A[w.q] !== undefined && A[w.q] !== '' && !w.notin.includes(A[w.q])));
+const secOn = s => cond(s.when);
+const qOn = (s, q) => secOn(s) && cond(q.when);
+const pages = () => ['intro', ...S.sections.filter(secOn).map(s => s.id), 'done'];
+const nQ = s => s.questions.filter(q => !q.when).length;
+
+function drawMetro() {
+  const order = S.sections.map(s => s.id);
+  const cur = order.indexOf(page);
+  metro.innerHTML = S.sections.map((s, i) => {
+    let c = 'st';
+    if (!secOn(s) && A.A4 === 'Όχι') c += ' skip';
+    else if (page === 'done' || (cur > -1 && i < cur)) c += ' done';
+    else if (i === cur) c += ' on';
+    const lab = esc(s.station) + (c.includes('skip') ? ' · δεν αφορά' : '');
+    return '<div class="' + c + '"' + (i === cur ? ' aria-current="step"' : '') + '><i></i>' + lab + '</div>';
+  }).join('');
+}
+
+function optHTML(q, o, kind) {
+  const val = A[q.id];
+  const on = kind === 'radio' ? val === o : Array.isArray(val) && val.includes(o);
+  let h = '<label class="opt"><input type="' + kind + '" name="' + q.id + '" value="' + esc(o) + '"' + (on ? ' checked' : '') + '><span>' + esc(o) + '</span></label>';
+  if (q.other === o && on) h += '<input class="oth" type="text" maxlength="200" data-oth="' + q.id + '" placeholder="' + esc(q.otherHint || 'Συμπληρώστε') + '" value="' + esc(A[q.id + '_other'] || '') + '">';
+  return h;
+}
+
+function qHTML(q, n) {
+  let body = '';
+  if (q.type === 'single') body = q.options.map(o => optHTML(q, o, 'radio')).join('');
+  if (q.type === 'multi') body = q.options.map(o => optHTML(q, o, 'checkbox')).join('');
+  if (q.type === 'matrix') {
+    const v = A[q.id] || [];
+    const C = q.cols || Array.from({length: q.scale}, (_, k) => k + 1);
+    body = (q.cols ? '' : '<div class="scale" aria-hidden="true"><span>λιγότερο</span><span>→</span><span>περισσότερο σημαντικός</span></div>') + '<div class="mx' + (q.cols ? ' seg' : '') + '">' +
+      q.rows.map((r, i) => '<div class="mr" role="radiogroup" aria-label="' + esc(r) + '"><span>' + esc(r) + '</span><div class="dots">' +
+        C.map(k => '<label><input type="radio" name="' + q.id + '_' + i + '" value="' + esc(k) + '"' + (v[i] === k ? ' checked' : '') + '>' + esc(k) + '</label>').join('') +
+      '</div></div>').join('') + '</div>';
+  }
+  if (q.type === 'text') body = '<textarea name="' + q.id + '" maxlength="2000">' + esc(A[q.id] || '') + '</textarea>';
+  if (q.type === 'email') body = '<input type="email" name="' + q.id + '" maxlength="200" autocomplete="email" value="' + esc(A[q.id] || '') + '">' +
+    '<label class="opt" style="margin-top:8px"><input type="checkbox" name="' + q.id + '_consent"' + (A[q.id + '_consent'] ? ' checked' : '') + '><span>' + esc(q.consent) + '</span></label>';
+  return '<fieldset class="q" id="q-' + q.id + '"><legend><b>' + esc(n) + '</b><span>' + esc(q.text) + '</span></legend><p class="hint">' + esc(q.hint || '') + '</p>' + body + '<div class="err" role="alert"></div></fieldset>';
+}
+
+function introHTML() {
+  const c = CONFIG.email ? esc(CONFIG.email) : 'τη διεύθυνση επικοινωνίας του έργου (προς συμπλήρωση)';
+  const dl = CONFIG.deadline ? '<p class="lead">Οι απαντήσεις γίνονται δεκτές έως ' + esc(CONFIG.deadline) + '.</p>' : '';
+  return '<section class="sec"><h2>Η γνώμη σας για τον κόμβο</h2>' +
+    '<p class="lead">Η ερευνητική ομάδα του Πανεπιστημίου Θεσσαλίας μελετά τη δημιουργία διατροπικού εμπορευματικού κόμβου στη Λάρισα. Το ερωτηματολόγιο συνεχίζει τη διαβούλευση της 11ης Δεκεμβρίου: καταγράφει το φορτίο των φορέων, τους όρους υπό τους οποίους θα χρησιμοποιούσαν τον σιδηρόδρομο και τη διάθεσή τους για συνεργασία.</p>' +
+    '<div class="facts"><div><strong>21</strong>ερωτήσεις, αν ο φορέας σας διαχειρίζεται φορτίο</div><div><strong>8</strong>ερωτήσεις για τους υπόλοιπους φορείς</div><div><strong>8–10</strong>λεπτά περίπου</div></div>' + dl +
+    '<div class="note">Οι απαντήσεις είναι ανώνυμες και αξιοποιούνται μόνο συγκεντρωτικά, για τους σκοπούς του έργου. Αν δώσετε email στο τέλος, αποθηκεύεται χωριστά από τις απαντήσεις σας και χρησιμοποιείται μόνο για επικοινωνία σχετικά με το έργο. Για ερωτήσεις ή για διαγραφή του email σας: ' + c + '.</div>' +
+    '<div class="nav"><span></span><button class="btn go" data-go="next">Έναρξη</button></div></section>';
+}
+
+function render() {
+  drawMetro();
+  if (page === 'intro') { app.innerHTML = introHTML(); return; }
+  if (page === 'done') {
+    app.innerHTML = '<section class="sec"><h2>Ευχαριστούμε</h2><p class="lead">' +
+      (live ? 'Οι απαντήσεις σας καταχωρίστηκαν. Θα αξιοποιηθούν συγκεντρωτικά στα παραδοτέα του έργου.' : 'Προεπισκόπηση: οι απαντήσεις δεν αποθηκεύτηκαν. Όταν οριστεί στο config.js η διεύθυνση του Apps Script, κάθε υποβολή καταχωρίζεται ως νέα γραμμή στο Google Sheet.') +
+      '</p></section>';
+    return;
+  }
+  const s = secById(page);
+  let n = 0, k = S.sections.indexOf(s);
+  const prevCount = S.sections.slice(0, k).filter(secOn).reduce((a, x) => a + nQ(x), 0);
+  const qs = s.questions.filter(q => qOn(s, q)).map(q => { if (!q.when) n++; return qHTML(q, q.when ? (prevCount + n) + 'α' : String(prevCount + n)); }).join('');
+  const last = pages().indexOf(page) === pages().length - 2;
+  app.innerHTML = '<section class="sec"><h2>' + esc(s.title) + '</h2><p class="lead">' + esc(s.lead || '') + '</p>' + qs +
+    '<div class="hp" aria-hidden="true"><label>Μην συμπληρώσετε<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>' +
+    '<div class="nav"><button class="btn" data-go="back">Πίσω</button><button class="btn go" data-go="next">' + (last ? 'Υποβολή' : 'Επόμενο') + '</button></div><div class="err" id="senderr" role="alert"></div></section>';
+}
+
+function read(e) {
+  const t = e.target;
+  if (t.dataset.oth) { A[t.dataset.oth + '_other'] = t.value; return; }
+  const name = t.name; if (!name) return;
+  const mm = name.match(/^(.+)_(\d+)$/);
+  const q = qAll().find(x => x.id === name || x.id === (mm && mm[1]) || x.id + '_consent' === name);
+  if (!q) return;
+  if (name === q.id + '_consent') { A[name] = t.checked; return; }
+  if (q.type === 'matrix') { const v = (A[q.id] || Array(q.rows.length).fill(null)).slice(); v[+mm[2]] = q.cols ? t.value : +t.value; A[q.id] = v; return; }
+  if (q.type === 'single') { A[q.id] = t.value; if (q.other && t.value !== q.other) delete A[q.id + '_other']; return 'redraw'; }
+  if (q.type === 'multi') {
+    let v = Array.isArray(A[q.id]) ? A[q.id].slice() : [];
+    if (t.checked) {
+      if (q.exclusive === t.value) v = [t.value];
+      else { v = v.filter(x => x !== q.exclusive); if (q.max && v.length >= q.max) { t.checked = false; flag(q, 'Επιλέξτε έως ' + q.max + ' απαντήσεις.'); return; } v.push(t.value); }
+    } else v = v.filter(x => x !== t.value);
+    A[q.id] = v; if (q.other && !v.includes(q.other)) delete A[q.id + '_other'];
+    return 'redraw';
+  }
+  A[q.id] = t.value;
+}
+
+function flag(q, msg) { const box = document.querySelector('#q-' + q.id + ' .err'); if (box) box.textContent = msg; }
+
+function check(q) {
+  const v = A[q.id];
+  if (q.type === 'single') { if (q.required && !v) return 'Επιλέξτε μία απάντηση.'; if (q.other && v === q.other && !(A[q.id + '_other'] || '').trim()) return 'Συμπληρώστε την απάντησή σας.'; }
+  if (q.type === 'multi') { if (q.required && !(v && v.length)) return 'Επιλέξτε τουλάχιστον μία απάντηση.'; if (q.other && v && v.includes(q.other) && !(A[q.id + '_other'] || '').trim()) return 'Συμπληρώστε την απάντησή σας.'; }
+  if (q.type === 'matrix' && q.required) { if (!v || v.length !== q.rows.length || v.some(x => !x)) return q.cols ? 'Δώστε μία απάντηση σε κάθε γραμμή.' : 'Δώστε μία βαθμολογία σε κάθε γραμμή.'; }
+  if (q.type === 'email' && v && v.trim()) { if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) return 'Ελέγξτε τη διεύθυνση email.'; if (!A[q.id + '_consent']) return 'Για να κρατήσουμε το email σας χρειάζεται η συγκατάθεσή σας.'; }
+  return '';
+}
+
+function validPage() {
+  const s = secById(page); let first = null;
+  s.questions.filter(q => qOn(s, q)).forEach(q => { const m = check(q); flag(q, m); if (m && !first) first = q; });
+  if (first) document.getElementById('q-' + first.id).scrollIntoView({behavior: 'smooth', block: 'start'});
+  return !first;
+}
+
+function payload() {
+  const out = {};
+  S.sections.forEach(s => s.questions.forEach(q => {
+    if (!qOn(s, q)) return;
+    if (q.type === 'email') { out[q.id] = (A[q.id] || '').trim(); out[q.id + '_consent'] = !!A[q.id + '_consent']; return; }
+    out[q.id] = A[q.id] === undefined ? '' : A[q.id];
+    if (q.other) out[q.id + '_other'] = (A[q.id + '_other'] || '').trim();
+  }));
+  out.hp = (document.getElementById('hp') || {}).value || '';
+  out.dur = Math.round((Date.now() - t0) / 1000);
+  return out;
+}
+
+function go(dir) {
+  const P = pages(), i = P.indexOf(page);
+  if (dir === 'back') { page = P[Math.max(0, i - 1)]; render(); window.scrollTo(0, 0); return; }
+  if (page !== 'intro' && !validPage()) return;
+  if (P[i + 1] === 'done') return send();
+  page = P[i + 1]; render(); window.scrollTo(0, 0);
+}
+
+async function send() {
+  if (sent) return;
+  const btn = app.querySelector('[data-go=next]'), box = document.getElementById('senderr');
+  const data = payload();
+  if (!live) { sent = true; page = 'done'; render(); console.log(data); return; }
+  btn.disabled = true; btn.textContent = 'Αποστολή…'; box.textContent = '';
+  const fail = msg => {
+    btn.disabled = false; btn.textContent = 'Υποβολή';
+    box.innerHTML = esc(msg) + (CONFIG.email ? ' Αν το πρόβλημα επιμένει, αντιγράψτε τις απαντήσεις σας και στείλτε τις στο ' + esc(CONFIG.email) + '. <button class="btn" type="button" id="cp">Αντιγραφή απαντήσεων</button>' : '');
+    const cp = document.getElementById('cp');
+    if (cp) cp.onclick = () => navigator.clipboard.writeText(JSON.stringify(data, null, 1)).then(() => { cp.textContent = 'Αντιγράφηκαν'; }, () => { cp.textContent = 'Η αντιγραφή απέτυχε'; });
+  };
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+  try {
+    const res = await fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({v: 1, rid, data}), signal: ctl.signal});
+    let j = null; try { j = await res.json(); } catch (e) {}
+    if (j && j.ok) { sent = true; page = 'done'; render(); window.scrollTo(0, 0); }
+    else fail((j && j.error) || 'Η αποστολή απέτυχε. Δοκιμάστε ξανά.');
+  } catch (e) {
+    fail('Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.');
+  } finally { clearTimeout(tm); }
+}
+
+app.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+app.addEventListener('change', e => {
+  const r = read(e);
+  const fs = e.target.closest('fieldset'); if (fs && !e.target.dataset.oth) { const q = qAll().find(x => 'q-' + x.id === fs.id); if (q && e.target.checked !== false) flag(q, ''); }
+  if (r === 'redraw') { const y = window.scrollY, id = e.target.name, val = e.target.value; render(); window.scrollTo(0, y); const el = [...app.querySelectorAll('input[name="' + id + '"]')].find(x => x.value === val); if (el) el.focus(); const o = app.querySelector('[data-oth]:not([value]), [data-oth][value=""]'); if (o && e.target.checked && e.target.closest('fieldset').contains(o)) o.focus(); }
+});
+app.addEventListener('input', e => { if (e.target.dataset.oth || e.target.tagName === 'TEXTAREA' || e.target.type === 'email') read(e); });
+render();
+}
+</script>
+</body>
+</html>
