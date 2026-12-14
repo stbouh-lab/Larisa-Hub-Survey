@@ -5,5 +5,5 @@
 window.SURVEY_CONFIG = {
   email: 'stbouch@hotmail.com',   // εμφανίζεται στην πρώτη σελίδα, για ερωτήσεις και διαγραφή στοιχείων
   deadline: '',                    // προαιρετικά, π.χ. '31 Ιανουαρίου 2027'
-  endpoint: ''                     // η διεύθυνση της εφαρμογής ιστού του Apps Script (τελειώνει σε /exec)
+  endpoint: ''                     https://script.google.com/macros/s/AKfycbyjXSCFvmF66VqT686MMLxr4odrtS6I7yfGKLyS03fy0D5Jh8Wi9JbM3f1AKeKAb-y3OQ/exec
 };
