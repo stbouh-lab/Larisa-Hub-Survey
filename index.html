@@ -108,6 +108,30 @@ textarea{min-height:140px;resize:vertical}
 <main><div class="wrap" id="app" aria-live="polite"></div></main>
 
 <style>
+#copy{display:none}
+@page{size:A4;margin:16mm 16mm 18mm}
+@media print{
+body.done{background:#fff;color:#000;font-size:11pt;line-height:1.4}
+body.done>*:not(#copy){display:none!important}
+body.done #copy{display:block}
+#copy h1{font-size:19pt;color:var(--blue)}
+#copy .sub{margin:4pt 0 0;color:var(--sub)}
+#copy .meta{margin:10pt 0 0;padding:7pt 0;border:solid var(--blue);border-width:1.5pt 0 .5pt}
+#copy .meta p{margin:0}
+#copy h2{font-size:14pt;color:var(--blue);margin:16pt 0 4pt;break-after:avoid}
+#copy .it{padding:6pt 0;border-bottom:.5pt solid #c9d1db;break-inside:avoid}
+#copy .it.long{break-inside:auto}
+#copy .qt{margin:0;font-weight:600;break-after:avoid}
+#copy .an{margin:2pt 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#copy table{width:100%;border-collapse:collapse;margin-top:3pt}
+#copy td{padding:2pt 0;vertical-align:top;border-top:.5pt solid #e3e8ee}
+#copy td:last-child{text-align:right;white-space:nowrap;padding-left:12pt;font-weight:600}
+#copy .end{margin:12pt 0 0;font-size:9.5pt;color:var(--mute);break-inside:avoid}
+}
+</style>
+<section id="copy" aria-hidden="true"></section>
+
+<style>
 footer{background:#fff;border-top:1px solid var(--rule);padding:28px 0 36px;color:var(--mute);font-size:15px;line-height:1.5}
 </style>
 <footer><div class="wrap">
@@ -186,7 +210,7 @@ const rid = Array.from({length: 16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789
 if (!live) document.getElementById('prev').hidden = false;
 const A = {};                 // answers
 const t0 = Date.now();
-let page = 'intro', sent = false;
+let page = 'intro', sent = false, sentAt = null;
 const app = document.getElementById('app'), metro = document.getElementById('metro');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const secById = id => S.sections.find(s => s.id === id);
@@ -246,13 +270,37 @@ function introHTML() {
     '<div class="nav"><span></span><button class="btn go" data-go="next">Έναρξη<span aria-hidden="true"> →</span></button></div></section>';
 }
 
+// Αντίγραφο των απαντήσεων για εκτύπωση ή PDF· δημιουργείται στον φυλλομετρητή, χωρίς αποστολή δεδομένων.
+function answerHTML(q) {
+  const v = A[q.id], none = '<p class="an">Δεν δόθηκε απάντηση</p>';
+  if (q.type === 'matrix') return '<table>' + q.rows.map((r, i) => '<tr><td>' + esc(r) + '</td><td>' + esc(v[i]) + (q.cols ? '' : ' / ' + q.scale) + '</td></tr>').join('') + '</table>';
+  const list = (Array.isArray(v) ? v : [v]).filter(x => x && String(x).trim());
+  if (!list.length) return none;
+  return list.map(o => '<p class="an">' + esc(String(o).trim()) + (q.other === o ? ': ' + esc((A[q.id + '_other'] || '').trim()) : '') + '</p>').join('');
+}
+function copyHTML() {
+  let n = 0;
+  const when = sentAt.toLocaleString('el-GR', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+  return '<h1>Διατροπικός Εμπορευματικός Κόμβος Λάρισας</h1><p class="sub">Ερωτηματολόγιο φορέων · Αντίγραφο απαντήσεων</p><div class="meta">' +
+    (live ? '<p>Ημερομηνία υποβολής: ' + esc(when) + '</p><p>Κωδικός υποβολής: ' + esc(rid) + '</p>' : '<p>Προεπισκόπηση: οι απαντήσεις δεν υποβλήθηκαν.</p>') + '</div>' +
+    S.sections.map(s => '<h2>' + esc(s.title) + '</h2>' + (!secOn(s) ? '<p class="an">Η ενότητα δεν αφορά τον φορέα σας, σύμφωνα με τις απαντήσεις σας.</p>' :
+      s.questions.filter(q => qOn(s, q)).map(q => { if (!q.when) n++; return '<div class="it' + (q.type === 'text' ? ' long' : '') + '"><p class="qt">' + n + (q.when ? 'α' : '') + '. ' + esc(q.text) + '</p>' +
+        (q.type === 'matrix' && !q.cols ? '<p class="an">(1 = καθόλου σημαντικός, 5 = πολύ σημαντικός)</p>' : '') + answerHTML(q) + '</div>'; }).join(''))).join('') +
+    '<p class="end">Πανεπιστήμιο Θεσσαλίας · Πράξη ΟΠΣ 6018765' + (CONFIG.email ? ' · Επικοινωνία: ' + esc(CONFIG.email) : '') + '</p>';
+}
+
 function render() {
   drawMetro();
   if (page === 'intro') { app.innerHTML = introHTML(); return; }
   if (page === 'done') {
     app.innerHTML = '<section class="sec"><h2>Ευχαριστούμε</h2><p class="lead">' +
       (live ? 'Οι απαντήσεις σας καταχωρίστηκαν. Θα αξιοποιηθούν συγκεντρωτικά στα παραδοτέα του έργου.' : 'Προεπισκόπηση: οι απαντήσεις δεν αποθηκεύτηκαν. Όταν οριστεί στο config.js η διεύθυνση του Apps Script, κάθε υποβολή καταχωρίζεται ως νέα γραμμή στο Google Sheet.') +
-      '</p></section>';
+      '</p><div class="note">Μπορείτε να κρατήσετε αντίγραφο των απαντήσεών σας. Στο παράθυρο εκτύπωσης επιλέξτε «Αποθήκευση ως PDF» ή τον εκτυπωτή σας. Το αντίγραφο δημιουργείται στη συσκευή σας και είναι διαθέσιμο μόνο όσο η σελίδα μένει ανοικτή.</div>' +
+      '<div class="nav"><button class="btn go" type="button" id="pr">Εκτύπωση ή αποθήκευση σε PDF</button></div></section>';
+    document.getElementById('copy').innerHTML = copyHTML();
+    document.body.classList.add('done');
+    document.title = 'Απαντήσεις ερωτηματολογίου - Κόμβος Λάρισας';
+    document.getElementById('pr').onclick = () => window.print();
     return;
   }
   const s = secById(page);
@@ -332,7 +380,7 @@ async function send() {
   if (sent) return;
   const btn = app.querySelector('[data-go=next]'), box = document.getElementById('senderr');
   const data = payload();
-  if (!live) { sent = true; page = 'done'; render(); console.log(data); return; }
+  if (!live) { sent = true; sentAt = new Date(); page = 'done'; render(); console.log(data); return; }
   btn.disabled = true; btn.textContent = 'Αποστολή…'; box.textContent = '';
   const fail = msg => {
     btn.disabled = false; btn.textContent = 'Υποβολή';
@@ -344,7 +392,7 @@ async function send() {
   try {
     const res = await fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({v: 1, rid, data}), signal: ctl.signal});
     let j = null; try { j = await res.json(); } catch (e) {}
-    if (j && j.ok) { sent = true; page = 'done'; render(); window.scrollTo(0, 0); }
+    if (j && j.ok) { sent = true; sentAt = new Date(); page = 'done'; render(); window.scrollTo(0, 0); }
     else fail((j && j.error) || 'Η αποστολή απέτυχε. Δοκιμάστε ξανά.');
   } catch (e) {
     fail('Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.');
