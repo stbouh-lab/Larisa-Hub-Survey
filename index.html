@@ -140,15 +140,15 @@ footer{background:#fff;border-top:1px solid var(--rule);padding:28px 0 36px;colo
 
 <script type="application/json" id="schema">
 {
-"version": "v2 · 15/12/2026",
+"version": "v3 · 23/12/2026",
 "sections": [
-{"id": "A", "title": "Ο φορέας σας", "station": "Ο φορέας", "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες και περιλαμβάνει 4 ερωτήσεις.",
+{"id": "A", "title": "Ο φορέας σας", "station": "Ο φορέας", "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες.",
  "questions": [
   {"id": "A1", "type": "single", "required": true, "text": "Ποια κατηγορία περιγράφει καλύτερα τον φορέα ή την επιχείρησή σας;", "hint": "(μία απάντηση)",
    "options": ["Παραγωγός / φορτωτής", "Βιομηχανία / μεταποίηση", "Αγροδιατροφική επιχείρηση / συνεταιρισμός", "Logistics / 3PL / 4PL", "Freight forwarding / τελωνειακές υπηρεσίες", "Οδικές μεταφορές", "Σιδηροδρομικές μεταφορές", "Λιμένας / θαλάσσιες υποδομές", "Επιμελητήριο / σύνδεσμος επιχειρήσεων", "Πανεπιστήμιο / έρευνα", "Δημόσιος φορέας / αυτοδιοίκηση", "Άλλη κατηγορία"], "other": "Άλλη κατηγορία"},
-  {"id": "A2", "type": "single", "required": true, "text": "Σε ποια Περιφερειακή Ενότητα βρίσκεται η κύρια εγκατάσταση του φορέα σας;", "hint": "(μία απάντηση)",
+  {"id": "A2", "type": "single", "required": true, "text": "Σε ποια Περιφερειακή Ενότητα βρίσκεται η κύρια εγκατάσταση του φορέα σας;", "hint": "(μία απάντηση· για πανεπιστήμια και δημόσιους φορείς, η έδρα του φορέα ή του τμήματος)",
    "options": ["Π.Ε. Λάρισας", "Π.Ε. Μαγνησίας", "Π.Ε. Τρικάλων", "Π.Ε. Καρδίτσας", "Π.Ε. Σποράδων", "Εκτός Θεσσαλίας"]},
-  {"id": "A3", "type": "single", "required": true, "text": "Βρίσκεται η εγκατάσταση σε οργανωμένο υποδοχέα;", "hint": "(μία απάντηση)",
+  {"id": "A3", "type": "single", "required": true, "when": {"q": "A1", "notin": ["Επιμελητήριο / σύνδεσμος επιχειρήσεων", "Πανεπιστήμιο / έρευνα", "Δημόσιος φορέας / αυτοδιοίκηση"]}, "text": "Βρίσκεται η εγκατάσταση σε οργανωμένο υποδοχέα;", "hint": "(μία απάντηση)",
    "options": ["ΒΙΠΕ Λάρισας", "Α΄ ΒΙΠΕ Βόλου", "Β΄ ΒΙΠΕ Βόλου", "ΒΙΠΕ Βελεστίνου", "Άλλη ΒΙΠΕ, ΒΙΟΠΑ ή επιχειρηματικό πάρκο", "Όχι, εκτός οργανωμένου υποδοχέα"], "other": "Άλλη ΒΙΠΕ, ΒΙΟΠΑ ή επιχειρηματικό πάρκο", "otherHint": "Ποιος υποδοχέας;"},
   {"id": "A4", "type": "single", "required": true, "text": "Αποστέλλει, παραλαμβάνει ή μεταφέρει ο φορέας σας εμπορευματικό φορτίο, για δικό του λογαριασμό ή για λογαριασμό πελατών;", "hint": "(μία απάντηση· με «Ναι» ακολουθούν 14 ερωτήσεις για το φορτίο σας)",
    "options": ["Ναι", "Όχι"]}
@@ -161,7 +161,7 @@ footer{background:#fff;border-top:1px solid var(--rule);padding:28px 0 36px;colo
    "options": ["Έως 1.000 τόνοι", "Πάνω από 1.000 και έως 5.000 τόνοι", "Πάνω από 5.000 και έως 20.000 τόνοι", "Πάνω από 20.000 και έως 100.000 τόνοι", "Πάνω από 100.000 τόνοι", "Δεν γνωρίζω"]},
   {"id": "B3", "type": "single", "required": true, "text": "Πόσα εμπορευματοκιβώτια αποστέλλει, παραλαμβάνει ή μεταφέρει ο φορέας σας ετησίως;", "hint": "(μία απάντηση· κάθε εμπορευματοκιβώτιο μετρά μία φορά, ανεξαρτήτως μεγέθους)",
    "options": ["Κανένα", "1 έως 50", "51 έως 250", "251 έως 1.000", "Πάνω από 1.000", "Δεν γνωρίζω"]},
-  {"id": "B3s", "type": "single", "required": true, "when": {"q": "B3", "notin": ["Κανένα", "Δεν γνωρίζω"]}, "text": "Ποιο μέγεθος εμπορευματοκιβωτίου χρησιμοποιείτε κυρίως;", "hint": "(μία απάντηση)",
+  {"id": "B3s", "type": "single", "required": true, "sub": true, "when": {"q": "B3", "notin": ["Κανένα", "Δεν γνωρίζω"]}, "text": "Ποιο μέγεθος εμπορευματοκιβωτίου χρησιμοποιείτε κυρίως;", "hint": "(μία απάντηση)",
    "options": ["Κυρίως 20 ποδών", "Κυρίως 40 ποδών", "Και τα δύο μεγέθη"]},
   {"id": "B4", "type": "multi", "max": 3, "required": true, "text": "Ποιοι είναι οι κύριοι προορισμοί ή οι κύριες προελεύσεις του φορτίου σας;", "hint": "(έως 3 απαντήσεις)",
    "options": ["Λιμένας Πειραιά", "Λιμένας Θεσσαλονίκης", "Λιμένας Βόλου", "Αττική, εκτός λιμένα", "Κεντρική Μακεδονία, εκτός λιμένα", "Θεσσαλία", "Βαλκάνια", "Κεντρική και Βόρεια Ευρώπη", "Άλλος προορισμός ή προέλευση"], "other": "Άλλος προορισμός ή προέλευση"},
@@ -192,7 +192,7 @@ footer{background:#fff;border-top:1px solid var(--rule);padding:28px 0 36px;colo
   {"id": "C1", "type": "multi", "max": 3, "required": true, "text": "Ποια θεωρείτε τα κυριότερα εμπόδια για τη χρήση του σιδηροδρόμου στις εμπορευματικές μεταφορές της Θεσσαλίας;", "hint": "(έως 3 απαντήσεις)",
    "options": ["Υψηλό κόστος", "Χαμηλή αξιοπιστία και καθυστερήσεις", "Λίγα ή καθόλου δρομολόγια", "Κόστος της οδικής μεταφοράς έως και από τον σταθμό", "Ανεπαρκής όγκος φορτίου για πλήρη συρμό", "Έλλειψη σιδηροδρομικής σύνδεσης λιμένων και ΒΙΠΕ", "Διακοπές της γραμμής από ακραία καιρικά φαινόμενα", "Γραφειοκρατία και διαδικασίες", "Έλλειψη πληροφόρησης για τις διαθέσιμες υπηρεσίες", "Άλλο εμπόδιο"], "other": "Άλλο εμπόδιο"},
   {"id": "C2", "type": "multi", "required": true, "exclusive": "Καμία στο παρόν στάδιο", "text": "Με ποιον τρόπο θα μπορούσε να συμβάλει ο φορέας σας στη συνέχεια του έργου;", "hint": "(όσες απαντήσεις ισχύουν)",
-   "options": ["Παροχή ανώνυμων στοιχείων φορτίου", "Συμμετοχή σε πιλοτικό δρομολόγιο", "Συμμετοχή σε σχήμα συνεργασίας φορέων", "Συμμετοχή σε συνάντηση εργασίας", "Καμία στο παρόν στάδιο"]},
+   "options": ["Παροχή ανώνυμων στοιχείων φορτίου", "Συμμετοχή σε πιλοτικό δρομολόγιο", "Συμμετοχή σε σχήμα συνεργασίας φορέων", "Συμμετοχή σε συνάντηση εργασίας", "Επιστημονική ή τεχνική συνεργασία", "Καμία στο παρόν στάδιο"]},
   {"id": "C3", "type": "text", "required": false, "text": "Σχόλια ή προτάσεις", "hint": "(προαιρετικό)"},
   {"id": "C4", "type": "email", "required": false, "text": "Email επικοινωνίας", "hint": "(προαιρετικό· αποθηκεύεται χωριστά από τις απαντήσεις σας και δεν συνδέεται με αυτές)",
    "consent": "Συμφωνώ να επικοινωνήσει μαζί μου η ερευνητική ομάδα για τη συνέχεια του έργου."}
@@ -219,7 +219,7 @@ const cond = w => !w || (w.eq !== undefined ? A[w.q] === w.eq : (A[w.q] !== unde
 const secOn = s => cond(s.when);
 const qOn = (s, q) => secOn(s) && cond(q.when);
 const pages = () => ['intro', ...S.sections.filter(secOn).map(s => s.id), 'done'];
-const nQ = s => s.questions.filter(q => !q.when).length;
+const nQ = s => s.questions.filter(q => !q.sub && cond(q.when)).length;
 
 function drawMetro() {
   const order = S.sections.map(s => s.id);
@@ -265,7 +265,7 @@ function introHTML() {
   const dl = CONFIG.deadline ? '<p class="lead">Οι απαντήσεις γίνονται δεκτές έως ' + esc(CONFIG.deadline) + '.</p>' : '';
   return '<section class="sec"><div class="head"><h2>Η γνώμη σας για τον κόμβο</h2>' +
     '<p class="lead">Η ερευνητική ομάδα του Πανεπιστημίου Θεσσαλίας μελετά τη δημιουργία διατροπικού εμπορευματικού κόμβου στη Λάρισα. Το ερωτηματολόγιο συνεχίζει τη διαβούλευση της 11ης Δεκεμβρίου: καταγράφει το φορτίο των φορέων, τους όρους υπό τους οποίους θα χρησιμοποιούσαν τον σιδηρόδρομο και τη διάθεσή τους για συνεργασία.</p>' +
-    '</div><div class="facts"><div><strong>22</strong>ερωτήσεις, αν ο φορέας σας διαχειρίζεται φορτίο</div><div><strong>8</strong>ερωτήσεις για τους υπόλοιπους φορείς</div><div><strong>8–10</strong>λεπτά περίπου</div></div>' + dl +
+    '</div><div class="facts"><div><strong>21–22</strong>ερωτήσεις, αν ο φορέας σας διαχειρίζεται φορτίο</div><div><strong>7–8</strong>ερωτήσεις για τους υπόλοιπους φορείς</div><div><strong>8–10</strong>λεπτά περίπου</div></div>' + dl +
     '<p class="lead">Μετά την υποβολή μπορείτε να αποθηκεύσετε τις απαντήσεις σας σε PDF.</p>' +
     '<div class="note">Οι απαντήσεις είναι ανώνυμες και αξιοποιούνται μόνο συγκεντρωτικά, για τους σκοπούς του έργου. Αν δώσετε email στο τέλος, αποθηκεύεται χωριστά από τις απαντήσεις σας και χρησιμοποιείται μόνο για επικοινωνία σχετικά με το έργο. Για ερωτήσεις ή για διαγραφή του email σας: ' + c + '.</div>' +
     '<div class="nav"><span></span><button class="btn go" data-go="next">Έναρξη<span aria-hidden="true"> →</span></button></div></section>';
@@ -285,7 +285,7 @@ function copyHTML() {
   return '<h1>Διατροπικός Εμπορευματικός Κόμβος Λάρισας</h1><p class="sub">Ερωτηματολόγιο φορέων · Αντίγραφο απαντήσεων</p><div class="meta">' +
     (live ? '<p>Ημερομηνία υποβολής: ' + esc(when) + '</p><p>Κωδικός υποβολής: ' + esc(rid) + '</p>' : '<p>Προεπισκόπηση: οι απαντήσεις δεν υποβλήθηκαν.</p>') + '</div>' +
     S.sections.map(s => '<h2>' + esc(s.title) + '</h2>' + (!secOn(s) ? '<p class="an">Η ενότητα δεν αφορά τον φορέα σας, σύμφωνα με τις απαντήσεις σας.</p>' :
-      s.questions.filter(q => qOn(s, q)).map(q => { if (!q.when) n++; return '<div class="it' + (q.type === 'text' ? ' long' : '') + '"><p class="qt">' + n + (q.when ? 'α' : '') + '. ' + esc(q.text) + '</p>' +
+      s.questions.filter(q => qOn(s, q)).map(q => { if (!q.sub) n++; return '<div class="it' + (q.type === 'text' ? ' long' : '') + '"><p class="qt">' + n + (q.sub ? 'α' : '') + '. ' + esc(q.text) + '</p>' +
         (q.type === 'matrix' && !q.cols ? '<p class="an">(1 = καθόλου σημαντικός, 5 = πολύ σημαντικός)</p>' : '') + answerHTML(q) + '</div>'; }).join(''))).join('') +
     '<p class="end">Πανεπιστήμιο Θεσσαλίας · Πράξη ΟΠΣ 6018765' + (CONFIG.email ? ' · Επικοινωνία: ' + esc(CONFIG.email) : '') + '</p>';
 }
@@ -307,7 +307,7 @@ function render() {
   const s = secById(page);
   let n = 0, k = S.sections.indexOf(s);
   const prevCount = S.sections.slice(0, k).filter(secOn).reduce((a, x) => a + nQ(x), 0);
-  const qs = s.questions.filter(q => qOn(s, q)).map(q => { if (!q.when) n++; return qHTML(q, q.when ? (prevCount + n) + 'α' : String(prevCount + n)); }).join('');
+  const qs = s.questions.filter(q => qOn(s, q)).map(q => { if (!q.sub) n++; return qHTML(q, q.sub ? (prevCount + n) + 'α' : String(prevCount + n)); }).join('');
   const last = pages().indexOf(page) === pages().length - 2;
   const vis = S.sections.filter(x => !(x.when && A[x.when.q] !== undefined && !cond(x.when)));
   const kick = 'Ενότητα ' + (vis.indexOf(s) + 1) + ' από ' + vis.length + ' · ερωτήσεις ' + (prevCount + 1) + '–' + (prevCount + nQ(s));
@@ -391,7 +391,7 @@ async function send() {
   };
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
   try {
-    const res = await fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({v: 1, rid, data}), signal: ctl.signal});
+    const res = await fetch(CONFIG.endpoint, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({v: 1, ver: S.version, rid, data}), signal: ctl.signal});
     let j = null; try { j = await res.json(); } catch (e) {}
     if (j && j.ok) { sent = true; sentAt = new Date(); page = 'done'; render(); window.scrollTo(0, 0); }
     else fail((j && j.error) || 'Η αποστολή απέτυχε. Δοκιμάστε ξανά.');

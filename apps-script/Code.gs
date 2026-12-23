@@ -11,23 +11,29 @@
  *   3. Ανάπτυξη > Νέα ανάπτυξη > Εφαρμογή ιστού. Εκτέλεση ως: Εγώ. Πρόσβαση: Οποιοσδήποτε.
  *   4. Αντιγράψτε τη διεύθυνση (τελειώνει σε /exec) στο config.js της ιστοσελίδας.
  *
- * Το σχήμα των ερωτήσεων κατωτέρω είναι αντίγραφο του σχήματος του index.html. Αν αλλάξει μια ερώτηση
- * στο index.html, πρέπει να αλλάξει και εδώ, αλλιώς οι απαντήσεις της απορρίπτονται.
+ * Οι ερωτήσεις διαβάζονται αυτόματα από τη δημοσιευμένη σελίδα (PAGE_URLS). Όταν αλλάζει μια ερώτηση στο
+ * index.html, δεν χρειάζεται αλλαγή εδώ ούτε νέα ανάπτυξη. Το σχήμα κατωτέρω χρησιμοποιείται μόνο αν η
+ * σελίδα δεν είναι διαθέσιμη. Οι απαντήσεις γράφονται με βάση την επικεφαλίδα της στήλης· αν προστεθεί
+ * ερώτηση, η στήλη της δημιουργείται στο τέλος του φύλλου.
  */
 
 var SHEET_RESP = 'Απαντήσεις';
 var SHEET_CONT = 'Επαφές';
 var SHEET_CODE = 'Κωδικοποίηση';
 var MAX_BODY = 30000;
+var PAGE_URLS = [
+  'https://stbouh-lab.github.io/Larisa-Hub-Survey/index.html',
+  'https://raw.githubusercontent.com/stbouh-lab/Larisa-Hub-Survey/main/index.html'
+];
 
 var SCHEMA = {
- "version": "v2 · 15/12/2026",
+ "version": "v3 · 23/12/2026",
  "sections": [
   {
    "id": "A",
    "title": "Ο φορέας σας",
    "station": "Ο φορέας",
-   "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες και περιλαμβάνει 4 ερωτήσεις.",
+   "lead": "Η ενότητα απευθύνεται σε όλους τους συμμετέχοντες.",
    "questions": [
     {
      "id": "A1",
@@ -56,7 +62,7 @@ var SCHEMA = {
      "type": "single",
      "required": true,
      "text": "Σε ποια Περιφερειακή Ενότητα βρίσκεται η κύρια εγκατάσταση του φορέα σας;",
-     "hint": "(μία απάντηση)",
+     "hint": "(μία απάντηση· για πανεπιστήμια και δημόσιους φορείς, η έδρα του φορέα ή του τμήματος)",
      "options": [
       "Π.Ε. Λάρισας",
       "Π.Ε. Μαγνησίας",
@@ -70,6 +76,14 @@ var SCHEMA = {
      "id": "A3",
      "type": "single",
      "required": true,
+     "when": {
+      "q": "A1",
+      "notin": [
+       "Επιμελητήριο / σύνδεσμος επιχειρήσεων",
+       "Πανεπιστήμιο / έρευνα",
+       "Δημόσιος φορέας / αυτοδιοίκηση"
+      ]
+     },
      "text": "Βρίσκεται η εγκατάσταση σε οργανωμένο υποδοχέα;",
      "hint": "(μία απάντηση)",
      "options": [
@@ -160,6 +174,7 @@ var SCHEMA = {
      "id": "B3s",
      "type": "single",
      "required": true,
+     "sub": true,
      "when": {
       "q": "B3",
       "notin": [
@@ -391,6 +406,7 @@ var SCHEMA = {
       "Συμμετοχή σε πιλοτικό δρομολόγιο",
       "Συμμετοχή σε σχήμα συνεργασίας φορέων",
       "Συμμετοχή σε συνάντηση εργασίας",
+      "Επιστημονική ή τεχνική συνεργασία",
       "Καμία στο παρόν στάδιο"
      ]
     },
@@ -416,7 +432,50 @@ var SCHEMA = {
 
 /** Άνοιγμα της διεύθυνσης σε φυλλομετρητή: έλεγχος ότι η εφαρμογή λειτουργεί. */
 function doGet() {
-  return reply_({ ok: true, service: 'larisa-hub-survey', version: SCHEMA.version });
+  var live = pageSchemas_(true);
+  return reply_({ ok: true, service: 'larisa-hub-survey', version: (live[0] || SCHEMA).version, source: live.length ? 'page' : 'embedded', code: 3 });
+}
+
+/**
+ * Τα σχήματα της δημοσιευμένης σελίδας, από τη μνήμη (5 λεπτά) ή με νέα ανάγνωση (fresh).
+ * Οι νέες αναγνώσεις γίνονται το πολύ μία φορά ανά 20 δευτερόλεπτα.
+ */
+function pageSchemas_(fresh) {
+  var cache = CacheService.getScriptCache();
+  var hit = null;
+  try { hit = JSON.parse(cache.get('schemas') || 'null'); } catch (e) {}
+  if (hit && (!fresh || cache.get('recent'))) return hit;
+  var out = [];
+  PAGE_URLS.forEach(function (u) {
+    try {
+      var r = UrlFetchApp.fetch(u, { muteHttpExceptions: true });
+      if (r.getResponseCode() !== 200) return;
+      var m = r.getContentText('UTF-8').match(/<script type="application\/json" id="schema">([\s\S]*?)<\/script>/);
+      var s = m && JSON.parse(m[1]);
+      if (!s || !s.version || !Array.isArray(s.sections) || !s.sections.length) return;
+      if (!out.some(function (o) { return o.version === s.version; })) out.push(s);
+    } catch (e) {}
+  });
+  if (!out.length) return hit || [];
+  try { cache.put('schemas', JSON.stringify(out), 300); cache.put('recent', '1', 20); } catch (e) {}
+  return out;
+}
+
+/** Ελέγχει την απάντηση με την έκδοση που είδε ο συμμετέχων και, αν δεν βρεθεί, με τις διαθέσιμες. */
+function match_(a, ver) {
+  var first = null;
+  for (var k = 0; k < 2; k++) {
+    var list = pageSchemas_(k === 1).concat([SCHEMA]);
+    var same = list.filter(function (s) { return s.version === ver; });
+    if (ver && !same.length && k === 0) continue;
+    var use = same.length ? same : list;
+    for (var i = 0; i < use.length; i++) {
+      var v = validate_(a, use[i]);
+      if (!v.error) { v.schema = use[i]; return v; }
+      if (!first) first = v;
+    }
+  }
+  return first;
 }
 
 function doPost(e) {
@@ -432,15 +491,15 @@ function doPost(e) {
     var a = d.data;
     if (a.hp) return reply_({ ok: true });                 // παγίδα για αυτόματες υποβολές
 
-    var v = validate_(a);
+    var v = match_(a, String(d.ver || ''));
     if (v.error) return reply_({ ok: false, error: v.error });
 
     lock.waitLock(20000);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     if (!ss.getSheetByName(SHEET_RESP) || !ss.getSheetByName(SHEET_CONT)) setup();
     var resp = ss.getSheetByName(SHEET_RESP);
-    var cols = columns_();
-    var ridCol = 2;
+    var pos_ = place_(resp, columns_(v.schema));
+    var ridCol = pos_.at.rid + 1;
     if (resp.getLastRow() > 1) {
       var ids = resp.getRange(2, ridCol, resp.getLastRow() - 1, 1).getValues();
       for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === d.rid) return reply_({ ok: true, duplicate: true });
@@ -448,7 +507,14 @@ function doPost(e) {
     var row = v.row;
     row.ts = new Date();
     row.rid = d.rid;
-    resp.appendRow(cols.map(function (c) { return row[c[0]] === undefined ? '' : row[c[0]]; }));
+    var line = [];
+    for (var c = 0; c < pos_.width; c++) line.push('');
+    Object.keys(pos_.at).forEach(function (k) { if (row[k] !== undefined) line[pos_.at[k]] = row[k]; });
+    resp.appendRow(line);
+    try {
+      var props = PropertiesService.getScriptProperties();
+      if (props.getProperty('codebook') !== v.schema.version) { codebook_(ss, v.schema); props.setProperty('codebook', v.schema.version); }
+    } catch (e3) {}
 
     if (v.email) {
       var cont = ss.getSheetByName(SHEET_CONT);
@@ -466,11 +532,11 @@ function doPost(e) {
 }
 
 /** Ελέγχει την απάντηση έναντι του σχήματος· επιστρέφει {row, email} ή {error}. */
-function validate_(a) {
-  var row = { ver: SCHEMA.version, dur: Math.max(0, Math.min(86400, parseInt(a.dur, 10) || 0)) };
+function validate_(a, S) {
+  var row = { ver: S.version, dur: Math.max(0, Math.min(86400, parseInt(a.dur, 10) || 0)) };
   var email = '';
   try {
-    SCHEMA.sections.forEach(function (s) {
+    S.sections.forEach(function (s) {
       s.questions.forEach(function (q) {
         if (!visible_(s.when, a) || !visible_(q.when, a)) return;        // μη εφαρμόσιμη: κενό κελί
         var x = a[q.id];
@@ -518,9 +584,9 @@ function validate_(a) {
 }
 
 /** Οι στήλες του φύλλου «Απαντήσεις»: [κλειδί, επικεφαλίδα]. */
-function columns_() {
+function columns_(S) {
   var cols = [['ts', 'Χρονοσφραγίδα'], ['rid', 'Κωδικός υποβολής'], ['ver', 'Έκδοση'], ['dur', 'Διάρκεια (δευτ.)']];
-  SCHEMA.sections.forEach(function (s) {
+  S.sections.forEach(function (s) {
     s.questions.forEach(function (q) {
       if (q.type === 'email') return;
       if (q.type === 'matrix') { q.rows.forEach(function (r, i) { cols.push([q.id + '.' + (i + 1), q.id + '.' + (i + 1) + ' ' + r]); }); return; }
@@ -531,10 +597,29 @@ function columns_() {
   return cols;
 }
 
+/** Η θέση κάθε στήλης στο φύλλο, από την επικεφαλίδα της· όποια λείπει προστίθεται στο τέλος. */
+function place_(resp, cols) {
+  var width = resp.getLastColumn();
+  var head = resp.getRange(1, 1, 1, width).getValues()[0].map(function (h) { return String(h).trim(); });
+  var at = {};
+  cols.forEach(function (c) {
+    var i = head.indexOf(c[1]);
+    if (i === -1) {
+      head.push(c[1]);
+      i = head.length - 1;
+      if (resp.getMaxColumns() < head.length) resp.insertColumnAfter(resp.getMaxColumns());
+      resp.getRange(1, i + 1).setValue(c[1]).setFontWeight('bold').setWrap(true);
+    }
+    at[c[0]] = i;
+  });
+  return { at: at, width: head.length };
+}
+
 /** Δημιουργεί τα φύλλα και τις επικεφαλίδες. Εκτελείται μία φορά, πριν από την πρώτη απάντηση. */
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var cols = columns_();
+  var S = pageSchemas_(true)[0] || SCHEMA;
+  var cols = columns_(S);
   var resp = ss.getSheetByName(SHEET_RESP) || ss.insertSheet(SHEET_RESP);
   if (resp.getLastRow() > 1) throw new Error('Το φύλλο «Απαντήσεις» έχει ήδη απαντήσεις· το setup δεν εκτελείται ξανά.');
   resp.clear();
@@ -548,10 +633,18 @@ function setup() {
     cont.setFrozenRows(1);
   }
 
+  codebook_(ss, S);
+  PropertiesService.getScriptProperties().setProperty('codebook', S.version);
+  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('Φύλλο1');
+  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
+}
+
+/** Γράφει το φύλλο «Κωδικοποίηση» για το σχήμα S. */
+function codebook_(ss, S) {
   var code = ss.getSheetByName(SHEET_CODE) || ss.insertSheet(SHEET_CODE);
   code.clear();
   var rows = [['Κωδικός', 'Ενότητα', 'Ερώτηση', 'Τύπος', 'Επιλογές ή γραμμές', 'Υποχρεωτική', 'Εμφανίζεται όταν']];
-  SCHEMA.sections.forEach(function (s) {
+  S.sections.forEach(function (s) {
     s.questions.forEach(function (q) {
       var when = [s.when, q.when].filter(Boolean).map(function (w) {
         return w.eq !== undefined ? w.q + ' = ' + w.eq : w.q + ' εκτός από ' + w.notin.join(', ');
@@ -561,12 +654,10 @@ function setup() {
       rows.push([q.id, s.id + '. ' + s.title, q.text, q.type + (q.max ? ' (έως ' + q.max + ')' : ''), opts, q.required ? 'Ναι' : 'Όχι', when]);
     });
   });
-  rows.push(['', '', 'Έκδοση ερωτηματολογίου: ' + SCHEMA.version, '', '', '', '']);
+  rows.push(['', '', 'Έκδοση ερωτηματολογίου: ' + S.version, '', '', '', '']);
   code.getRange(1, 1, rows.length, rows[0].length).setValues(rows).setWrap(true).setVerticalAlignment('top');
   code.getRange(1, 1, 1, rows[0].length).setFontWeight('bold');
   code.setFrozenRows(1);
-  var def = ss.getSheetByName('Sheet1') || ss.getSheetByName('Φύλλο1');
-  if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
 }
 
 function visible_(w, a) {
